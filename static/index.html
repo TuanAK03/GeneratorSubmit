@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✨ Google Form Tool Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css?v=2.0">
+    <style>
+        /* Inline critical CSS để đảm bảo gradient background hiển thị ngay */
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>✨ Google Form Tool Generator</h1>
+            <p>Dán link Google Form để tự động tạo tool chỉ trong vài giây</p>
+        </header>
+
+        <main>
+            <!-- Form nhập link -->
+            <section class="input-section">
+                <div class="card">
+                    <h2>Tạo Tool Mới</h2>
+                    <form id="createFormTool">
+                        <div class="form-group">
+                            <label for="formUrl">📋 Đường dẫn Google Form:</label>
+                            <input 
+                                type="url" 
+                                id="formUrl" 
+                                name="formUrl" 
+                                placeholder="Dán link của bạn vào đây... (vd: https://docs.google.com/forms/d/e/...)" 
+                                required
+                            >
+                            <small>💡 Hỗ trợ các định dạng: docs.google.com/forms và forms.gle</small>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            🚀 Tạo Tool Ngay
+                        </button>
+                        <button type="button" id="validateBtn" class="btn btn-secondary">
+                            ✅ Kiểm Tra URL
+                        </button>
+                        <button type="button" id="autoSubmitBtn" class="btn btn-success">
+                            ⚡ Tự Động Submit
+                        </button>
+                        <button type="button" id="viewQuestionsBtn" class="btn btn-info">
+                            📝 Xem Câu Hỏi
+                        </button>
+                        <button type="button" id="bulkSubmitBtn" class="btn btn-warning">
+                            🔥 Submit Nhiều Lần
+                        </button>
+                    </form>
+                    
+                    <!-- Kết quả validate -->
+                    <div id="validateResult" class="result-box" style="display: none;"></div>
+                </div>
+            </section>
+
+            <!-- Bulk Submit Section -->
+            <section class="bulk-submit-section" id="bulkSubmitSection" style="display: none;">
+                <div class="card">
+                    <h2>🔥 Submit Nhiều Lần (Thu Thập Data)</h2>
+                    <div class="bulk-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="submitCount">Số lần submit:</label>
+                                <input type="number" id="submitCount" min="1" max="500" value="10" placeholder="10">
+                                <small>Tối đa 500 lần</small>
+                            </div>
+                            <div class="form-group">
+                                <label for="submitDelay">Delay (giây):</label>
+                                <input type="number" id="submitDelay" min="0.5" max="10" step="0.1" value="1.0" placeholder="1.0">
+                                <small>Tối thiểu 0.5 giây</small>
+                            </div>
+                        </div>
+                        
+                        <div class="button-group">
+                            <button id="startBulkBtn" class="btn btn-success">
+                                ▶️ Bắt Đầu
+                            </button>
+                            <button id="cancelBulkBtn" class="btn btn-secondary" style="display: none;">
+                                ⏹️ Dừng Lại
+                            </button>
+                        </div>
+                        
+                        <!-- Progress Bar -->
+                        <div class="progress-container" id="progressContainer" style="display: none;">
+                            <div class="progress-info">
+                                <span id="progressText">0/0</span>
+                                <span id="progressPercent">0%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progressFill"></div>
+                            </div>
+                            <div class="progress-stats">
+                                <span>✅ Thành công: <strong id="successCount">0</strong></span>
+                                <span>❌ Thất bại: <strong id="failCount">0</strong></span>
+                                <span>⏱️ Thời gian: <strong id="timeElapsed">0s</strong></span>
+                            </div>
+                        </div>
+                        
+                        <!-- Results -->
+                        <div id="bulkResults" class="bulk-results" style="display: none;">
+                            <h3>📊 Kết Quả</h3>
+                            <div id="bulkResultsContent"></div>
+                            <button id="exportCsvBtn" class="btn btn-primary">
+                                💾 Export CSV
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Danh sách tools đã tạo -->
+            <section class="tools-section">
+                <div class="card">
+                    <h2>📚 Danh Sách Tools</h2>
+                    <button id="refreshBtn" class="btn btn-small">🔄 Làm mới danh sách</button>
+                    
+                    <div id="toolsList" class="tools-list">
+                        <div class="loading">Đang tải dữ liệu</div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>© 2026 Google Form Tool Generator | Made with 💜 using FastAPI + SQLite</p>
+        </footer>
+    </div>
+
+    <!-- Modal cho chi tiết tool -->
+    <div id="toolModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

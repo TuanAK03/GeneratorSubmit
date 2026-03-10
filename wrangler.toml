@@ -1,0 +1,13 @@
+name = "google-forms-tool"
+main = "api/main.py"
+compatibility_date = "2024-01-01"
+
+[env.production]
+name = "google-forms-tool-production"
+
+# Environment variables (add via wrangler secrets)
+# wrangler secret put DATABASE_URL
+
+# For Python Workers (if supported)
+# Note: Cloudflare Workers primarily support JavaScript/TypeScript
+# For Python apps, consider using Cloudflare Pages with external API
